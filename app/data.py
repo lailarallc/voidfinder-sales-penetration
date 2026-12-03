@@ -117,6 +117,15 @@ def period_window(period, custom_start=None, custom_end=None):
     )
 
 
+def pairs_checked() -> int:
+    """Authorized item-store pairs in force at the as-of week: the base
+    the void count is drawn from. Same filter find_voids starts from."""
+    f = _load_frames()
+    if f["auth"].empty or f["scans"].empty:
+        return 0
+    return len(calculations._active_auth(f["auth"], as_of_week()))
+
+
 def get_voids(void_weeks_n: int, slow_mover_min: float) -> pd.DataFrame:
     """Cached exception list for a parameter combination, computed as of
     the latest data week, with product names merged on for display."""

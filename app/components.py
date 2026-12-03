@@ -46,7 +46,7 @@ def kpi_card(label, value_id, tooltip=None, primary=False):
         classes += " kpi-card--primary"
     return html.Div(
         [
-            html.Div("—", id=value_id, className="kpi-value ll-benchmark-value"),
+            html.Div("...", id=value_id, className="kpi-value ll-benchmark-value"),
             html.Div(label, className="kpi-label"),
         ],
         className=classes,
@@ -66,7 +66,7 @@ def no_data_notice():
             html.P(
                 "The Cinderhaven data warehouse is not answering. "
                 "The dashboard will populate automatically once the "
-                "connection recovers — no action needed on your side.",
+                "connection recovers; no action needed on your side.",
                 className="no-data-body",
             ),
         ],

@@ -351,7 +351,7 @@ def resolve_period(weeks, period, as_of=None, custom_start=None, custom_end=None
         if custom_end:
             end = min(max(pd.Timestamp(custom_end), first), last)
         start = pd.Timestamp(custom_start) if custom_start else first
-        label = f"{_fmt_day(start)} – {_fmt_day(end)}"
+        label = f"{_fmt_day(start)} to {_fmt_day(end)}"
     elif period == "all":
         start = first
         label = f"all history (since {first.strftime('%b %Y')})"

@@ -49,13 +49,13 @@ _COLUMN_DEFS = [
     },
     {
         "field": "fixability",
-        "headerName": "Fixability",
-        "minWidth": 110,
-        "width": 110,
+        "headerName": "Fixability (judgment)",
+        "minWidth": 185,
+        "width": 185,
         "valueFormatter": {"function": "d3.format('.0%')(params.value)"},
         "headerTooltip": (
-            "How likely a broker visit fixes it — never-scanned highest "
-            "(a missed shelf set), stale went-dark lowest"
+            "How likely a broker visit fixes it: 90% never-scanned, 95% in a "
+            "cluster, 50% to 70% went-dark. Judgment, not a measured rate"
         ),
     },
     {
@@ -65,8 +65,8 @@ _COLUMN_DEFS = [
         "width": 120,
         "valueFormatter": {"function": "d3.format('$,.0f')(params.value)"},
         "headerTooltip": (
-            "Opportunity x fixability — the work-list sort key: dollars "
-            "weighted by how likely they are to come back"
+            "Opportunity x fixability: dollars weighted by how likely they "
+            "are to come back. Fixability is judgment, not a measured rate"
         ),
     },
     {
@@ -74,8 +74,8 @@ _COLUMN_DEFS = [
         "headerName": "Cluster",
         "minWidth": 140,
         "width": 150,
-        "valueFormatter": {"function": "params.value == null ? '—' : params.value"},
-        "headerTooltip": "Never-scanned voids concentrated in one retailer+region — one reset call fixes many",
+        "valueFormatter": {"function": "params.value == null ? 'None' : params.value"},
+        "headerTooltip": "Never-scanned voids concentrated in one retailer+region; one reset call fixes many",
     },
 ]
 
@@ -98,7 +98,7 @@ def layout(latest_week=None):
                             "still counts, but only for the weeks inside the "
                             "window. Deliberately conservative: built on the "
                             "median velocity of comparable scanning stores, "
-                            "not the average. This is money already gone — "
+                            "not the average. This is money already gone, "
                             "not a projection."
                         ),
                         primary=True,
@@ -109,7 +109,7 @@ def layout(latest_week=None):
                             "What these voids cost per year if nothing "
                             "changes: the combined weekly sales currently "
                             "lost across all open voids, annualized. A "
-                            "forward projection, not booked losses — and it "
+                            "forward projection, not booked losses, and it "
                             "grows every week the gaps stay open."
                         ),
                         primary=True,
@@ -130,7 +130,7 @@ def layout(latest_week=None):
                         "Never-scanned share", "kpi-never-share",
                         tooltip=(
                             "Share of open voids that never scanned even "
-                            "once — usually never set on the shelf. A high "
+                            "once, usually never set on the shelf. A high "
                             "share points at setup or reset failures rather "
                             "than everyday out-of-stocks."
                         ),
@@ -143,13 +143,13 @@ def layout(latest_week=None):
                 "Where the money sits geographically. Darker states carry "
                 "more void dollars; hover for the exact figure. When the "
                 "colour concentrates in one or two states, the cause is "
-                "usually a single reset or distribution failure — one root "
-                "cause, one fix — not scattered store-level noise.",
+                "usually a single reset or distribution failure (one root "
+                "cause, one fix), not scattered store-level noise.",
                 className="chart-footnote",
             ),
             html.P(
                 "Every void, ranked by what it's costing you. Work "
-                "top-down — the top of this list is where a single broker "
+                "top-down: the top of this list is where a single broker "
                 "visit pays back fastest. Export it and each row is a store "
                 "number and address your field team can act on this week.",
                 className="insight-line",
@@ -189,7 +189,7 @@ def register_callbacks():
         voids = data.get_voids(state["void_weeks_n"], state["slow_mover_min"])
         if voids.empty and not data.data_available():
             empty_map = charts.state_choropleth(None, "Void dollars by state")
-            return [], "—", "—", "—", "—", "—", no_data_notice(), empty_map, ""
+            return [], "n/a", "n/a", "n/a", "n/a", "n/a", no_data_notice(), empty_map, ""
 
         shown = apply_display_filters(voids, state)
 
@@ -217,17 +217,24 @@ def register_callbacks():
         )
 
         as_of = data.as_of_week()
-        as_of_str = as_of.strftime("%Y-%m-%d") if as_of is not None else "—"
+        as_of_str = as_of.strftime("%Y-%m-%d") if as_of is not None else "n/a"
         note = (
             f"Methodology: a void is an authorized item with zero scans for "
             f"{state['void_weeks_n']}+ consecutive weeks as of {as_of_str}. "
             f"Opportunity = median weekly dollars of comparable scanning stores "
             f"(same volume tier + region; basis widens when fewer than 3 "
             f"comparables) × weeks dark, counting only the weeks inside the "
-            f"selected period. Median, not mean — one hot store "
+            f"selected period. Median, not mean, so one hot store "
             f"cannot inflate the number. Items whose comparables move fewer "
             f"than {state['slow_mover_min']} units/week are excluded as slow "
-            f"movers. Priority = opportunity × fixability."
+            f"movers. Priority = opportunity × fixability. Fixability weights "
+            f"(90% never-scanned, 95% in a cluster, 50% to 70% went-dark) are "
+            f"judgment, not measured rates. Void Finder flags an item after "
+            f"six silent weeks by default, in the main Cinderhaven dataset, "
+            f"while Door Math's penetration rate counts an item as missing if "
+            f"it had no scan in a quarter, in a separate synthetic store "
+            f"universe, so figures from one should not be carried into the "
+            f"other."
         )
 
         rows = shown.to_dict("records")
@@ -291,7 +298,7 @@ def _cluster_callout(shown):
             html.Span(
                 f"{retailer_labels.label(top['chain'])} · {top['region']} has "
                 f"{int(top['pairs'])} "
-                f"never-scanned voids across {int(top['stores'])} stores — "
+                f"never-scanned voids across {int(top['stores'])} stores, "
                 f"${top['dollars']:,.0f} in opportunity. This pattern is a "
                 f"botched shelf reset, not random noise: one reset call "
                 f"covers every store on the list."

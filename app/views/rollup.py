@@ -16,7 +16,7 @@ def layout():
     return html.Div(
         [
             html.P(
-                "The leak, aggregated — by item, banner, region, and void "
+                "The leak, aggregated by item, banner, region, and void "
                 "type. Use this to find the one pattern worth fixing first, "
                 "before you touch the store-level list.",
                 className="insight-line",
@@ -37,7 +37,7 @@ def layout():
             ),
             dcc.Graph(id="rollup-region", config={"displayModeBar": False}),
             html.P(
-                "Where voids cluster geographically — the strongest signal "
+                "Where voids cluster geographically: the strongest signal "
                 "that a gap is structural rather than random.",
                 className="chart-footnote",
             ),

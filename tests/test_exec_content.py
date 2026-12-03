@@ -51,7 +51,7 @@ def _text(component) -> str:
 def test_hero_headline_carries_total_dollars():
     text = _text(build_hero(_voids_frame(), AS_OF))
     assert (
-        "$3,750 in lost retail scan sales — from stores that already approved "
+        "$3,750 in lost retail scan sales, from stores that already approved "
         "your product." in text
     )
 
@@ -105,7 +105,7 @@ def test_annualized_run_rate_is_weekly_loss_times_52():
 def test_why_panel_line_carries_run_rate_and_share():
     text = why_run_rate_line(_voids_frame())
     assert "At the current pace these voids bleed about $1,950 a year" in text
-    assert "of the brand's annual sales" in text
+    assert "of the brand's annual retail scan sales" in text
 
 
 def test_why_panel_line_degrades_without_data():

@@ -64,9 +64,9 @@ def _build_summary(ws, work, as_of, params):
 
     ws["B2"] = "Cinderhaven Provisions"
     ws["B2"].font = st.FONT_HEADER
-    ws["B3"] = "Void Finder — Store Void Opportunity Report"
+    ws["B3"] = "Void Finder: Store Void Opportunity Report"
     ws["B3"].font = st.FONT_BODY
-    as_of_str = str(as_of)[:10] if as_of is not None else "—"
+    as_of_str = str(as_of)[:10] if as_of is not None else "n/a"
     period_label = params.get("period_label") or params.get("period") or "all history"
     ws["B4"] = (
         f"As of week ending {as_of_str} · period {period_label} · "
@@ -123,6 +123,16 @@ def _build_summary(ws, work, as_of, params):
             "Broker Work List tab."
         ),
     ).font = st.FONT_SMALL
+    notes = [
+        "Dollars are retail scan sales: what shoppers would have paid at the "
+        "register. The brand's own revenue on those units is the smaller "
+        "wholesale amount.",
+        "Fixability weights (90% never-scanned, 95% in a cluster, 50% to 70% "
+        "went-dark) are judgment, not measured rates. They drive Priority ($).",
+    ]
+    for note in notes:
+        row += 1
+        ws.cell(row=row, column=2, value=note).font = st.FONT_SMALL
 
 
 _DETAIL_COLUMNS = [
@@ -139,7 +149,7 @@ _DETAIL_COLUMNS = [
     ("void_type_label", "Void type", 14),
     ("void_weeks", "Weeks dark", 11),
     ("void_dollars", "Opportunity ($)", 15),
-    ("fixability", "Fixability", 10),
+    ("fixability", "Fixability (judgment)", 20),
     ("priority", "Priority ($)", 13),
     ("action", "What to check", 44),
 ]
@@ -149,13 +159,13 @@ def _action_for(row) -> str:
     if row["void_type"] == "never_scanned":
         if pd.notna(row.get("cluster_id")):
             return (
-                "Part of a regional reset failure — confirm the item was "
+                "Part of a regional reset failure: confirm the item was "
                 "set to planogram; one reset call covers the whole cluster."
             )
-        return "Authorized but never set — confirm shelf placement and tag."
+        return "Authorized but never set: confirm shelf placement and tag."
     if row["void_weeks"] > 12:
-        return "Dark for months — verify item still has a home; re-cut PO if delisted in error."
-    return "Was selling, stopped — check for phantom OOS, lost facing, or tag pull."
+        return "Dark for months: verify item still has a home; re-cut PO if delisted in error."
+    return "Was selling, stopped: check for phantom OOS, lost facing, or tag pull."
 
 
 def _build_detail(ws, work):

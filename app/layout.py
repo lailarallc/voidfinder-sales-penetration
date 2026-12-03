@@ -69,6 +69,19 @@ SYNTHETIC_DATA_DISCLOSURE = (
 )
 
 
+# Caveats shown in the hero, beside the headline dollars and the cluster.
+RETAIL_BASIS_NOTE = (
+    "These dollars are retail scan sales: what shoppers would have paid at "
+    "the register. The brand's own revenue on those units is the smaller "
+    "wholesale amount."
+)
+SEEDED_CLUSTER_NOTE = (
+    "The Southeast cluster was built into the synthetic data on purpose, so "
+    "the scan recovering it shows the method works on a known answer, and "
+    "does not show how common such clusters are."
+)
+
+
 def _build_disclosure_eyebrow():
     return html.P(
         [
@@ -83,7 +96,7 @@ def _fmt_date(d):
     return f"{d:%B} {d.day}, {d.year}"
 
 
-def build_hero(voids, as_of=None, period_label=None):
+def build_hero(voids, as_of=None, period_label=None, pairs_checked=None):
     """Executive hero: as-of-aware, two numbers (lost so far + run
     rate), one action. Built from the unfiltered void list so it always
     describes the whole brand. Returns None when there is no data.
@@ -106,16 +119,20 @@ def build_hero(voids, as_of=None, period_label=None):
         html.H1(
             [
                 html.Span(f"${total:,.0f}", className="hero-number"),
-                " in lost retail scan sales — from stores that already "
+                " in lost retail scan sales, from stores that already "
                 "approved your product.",
             ],
             className="hero-headline",
         ),
         html.P(
             f"As of {as_of_str}, {count:,} item-store voids across "
-            f"{stores:,} stores — ${total:,.0f} {scope}, "
+            f"{stores:,} stores: ${total:,.0f} {scope}, "
             f"${run_rate:,.0f}/yr if nothing changes.",
             className="hero-subhead",
+        ),
+        html.P(RETAIL_BASIS_NOTE, className="hero-subhead"),
+        html.P(
+            base_line(count, pairs_checked, run_rate), className="hero-subhead",
         ),
     ]
 
@@ -132,20 +149,35 @@ def build_hero(voids, as_of=None, period_label=None):
         children.append(
             html.P(
                 [
-                    "The largest single pattern — ",
+                    "The largest single pattern, ",
                     html.Strong(
                         f"{len(top)} never-scanned voids clustered in "
                         f"the {chain}'s {region} region "
                         f"(${top['void_dollars'].sum():,.0f})"
                     ),
-                    " — is the signature of a botched shelf reset, not "
+                    ", is the signature of a botched shelf reset, not "
                     "random bad luck. That's one phone call to one broker, "
-                    f"not {stores}.",
+                    f"not {stores}. {SEEDED_CLUSTER_NOTE}",
                 ],
                 className="hero-action",
             )
         )
     return children
+
+
+def base_line(count, pairs_checked, run_rate):
+    """The denominators: voids over authorized pairs checked, and the
+    run-rate over annual retail scan sales."""
+    lead = ""
+    if pairs_checked:
+        lead = (
+            f"The scan checked {pairs_checked:,} authorized item-store pairs; "
+            f"the {count:,} voids are {count / pairs_checked:.1%} of them. "
+        )
+    return (
+        f"{lead}The annual run-rate is {run_rate / ANNUAL_SALES_BASIS:.1%} of "
+        f"the brand's ${ANNUAL_SALES_BASIS / 1e6:.1f}M in annual retail scan sales."
+    )
 
 
 def _build_why_panel():
@@ -177,13 +209,13 @@ _GLOSSARY = [
         "Void",
         "A store authorized to carry an item where it isn't scanning: "
         "zero sales for a set number of consecutive weeks. Not the same "
-        "as a slow mover — a store selling one unit a month isn't a "
+        "as a slow mover: a store selling one unit a month isn't a "
         "void; a store selling nothing while authorized is.",
     ),
     (
         "Never-scanned void",
         "Authorized, but never scanned even once. Almost always means "
-        "the product was never physically set on the shelf — a botched "
+        "the product was never physically set on the shelf: a botched "
         "planogram reset or a failed new-item setup. These cluster (one "
         "region, one reset), which is why they're the highest-value "
         "fix.",
@@ -199,7 +231,7 @@ _GLOSSARY = [
         "What each void is costing you: the median weekly sales of "
         "comparable scanning stores (same size tier and region) "
         "multiplied by the number of weeks the store has been void. In "
-        "plain terms — \"stores like this one that are selling move "
+        "plain terms: \"stores like this one that are selling move "
         "this much, so this void is costing you that much.\"",
     ),
     (
@@ -217,19 +249,19 @@ _GLOSSARY = [
     ),
     (
         "Priority rank",
-        "Voids are ordered by dollar opportunity and fixability, so "
-        "the top of the list returns the most recoverable money "
-        "fastest.",
+        "Voids are ordered by dollar opportunity times fixability, so "
+        "the top of the list is where the most money is likely to come "
+        "back soonest. Fixability is a judgment weight, so this order "
+        "is partly judgment too.",
     ),
     (
         "Fixability",
-        "A heuristic weight (0–1) estimating how likely a single "
-        "broker visit resolves the void. Never-scanned = 0.9 (missed "
-        "shelf set — one visit usually fixes it). Went-dark ≤ 12 weeks "
-        "= 0.7 (recent, likely fixable). Went-dark > 12 weeks = 0.5 "
-        "(stale — harder to resolve). Clustered never-scanned voids get "
-        "a +0.05 boost (one call can fix many stores). These weights are "
-        "informed estimates, not measured probabilities.",
+        "A weight for how likely a single broker visit resolves the void. "
+        "Never-scanned is 90% (a missed shelf set, usually one visit), "
+        "raised to 95% inside a cluster (one call can fix many stores). "
+        "Went-dark is 70% up to 12 weeks and 50% after that (stale, "
+        "harder to resolve). These weights are judgment, not measured "
+        "rates.",
     ),
 ]
 
@@ -298,7 +330,7 @@ def register_layout():
     app.layout = lailara_frame.wrap(
         inner_layout,
         tool_name="Void Finder",
-        footer_note="Void detection and dollarization for CPG brands — where are we authorized but not selling?",
+        footer_note="Void detection and dollarization for CPG brands: where are we authorized but not selling?",
         no_container=True,
     )
 
@@ -337,7 +369,10 @@ def register_layout():
         # total the hero headline and the "Lost so far" KPI show.
         total = float(voids["void_dollars"].sum()) if not voids.empty else 0.0
         return (
-            build_hero(voids, data.as_of_week(), window["label"] if window else None),
+            build_hero(
+                voids, data.as_of_week(), window["label"] if window else None,
+                data.pairs_checked(),
+            ),
             why_opportunity_line(total),
             why_run_rate_line(voids),
         )
@@ -379,7 +414,7 @@ def why_opportunity_line(total):
     lead = (
         "A deduction you have to dispute. A slow seller you have to fix "
         "with price, placement, or promotion. A void you just have to put "
-        "back on the shelf — you already won the authorization and paid "
+        "back on the shelf: you already won the authorization and paid "
         "the slotting."
     )
     if not total or total <= 0:
@@ -388,7 +423,7 @@ def why_opportunity_line(total):
     return (
         f"{lead} That makes recovering {figure} of fully-authorized, "
         "unsold distribution the cheapest line on the list: no new "
-        "listing, no new slotting, no new trade spend — just getting the "
+        "listing, no new slotting, no new trade spend, just getting the "
         "item back on a shelf that is already yours."
     )
 
@@ -398,7 +433,7 @@ def why_run_rate_line(voids):
     share of the annual-sales basis filled in."""
     base = (
         "And voids compound silently. Every week an authorized item "
-        "isn't scanning is revenue that never comes back — there's no "
+        "isn't scanning is revenue that never comes back: there's no "
         "dispute window, no make-good. The only variable is how long "
         "before someone notices."
     )
@@ -408,7 +443,7 @@ def why_run_rate_line(voids):
     share = run_rate / ANNUAL_SALES_BASIS
     return (
         f"{base} At the current pace these voids bleed about "
-        f"${run_rate:,.0f} a year — {share:.1%} of the brand's annual "
-        "sales — from distribution it already owns, and the first time "
+        f"${run_rate:,.0f} a year, {share:.1%} of the brand's annual "
+        "retail scan sales, from distribution it already owns, and the first time "
         "most brands measure this, the number is bigger than they expect."
     )

@@ -20,7 +20,7 @@ def wrap(
                     target="_blank",
                     rel="noopener",
                 ),
-                " — data hygiene and analytics consulting for specialty food brands scaling into national retail.",
+                ", data hygiene and analytics consulting for specialty food brands scaling into national retail.",
             ]
         ),
     ]

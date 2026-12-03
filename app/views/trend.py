@@ -23,11 +23,11 @@ def takeaway(trend_df) -> str:
         )
     if last < first:
         return (
-            f"Open voids fell from {first} to {last} over {weeks} weeks — "
+            f"Open voids fell from {first} to {last} over {weeks} weeks: "
             f"fixes are outpacing new failures."
         )
     return (
-        f"Open voids held at {last} across {weeks} weeks — the gap is "
+        f"Open voids held at {last} across {weeks} weeks: the gap is "
         f"structural, not seasonal, and it will not close on its own."
     )
 

@@ -9,7 +9,7 @@ app = dash.Dash(
     __name__,
     assets_folder="../assets",
     suppress_callback_exceptions=True,
-    title="Void Finder — Authorized but Not Selling",
+    title="Void Finder: Authorized but Not Selling",
     meta_tags=[
         {"name": "viewport", "content": "width=device-width, initial-scale=1"},
         {"name": "description", "content": "Every store where an item is authorized but not scanning, each void dollarized and ranked into a broker work list."},
