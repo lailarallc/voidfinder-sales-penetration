@@ -76,9 +76,9 @@ RETAIL_BASIS_NOTE = (
     "wholesale amount."
 )
 SEEDED_CLUSTER_NOTE = (
-    "The Southeast cluster was built into the synthetic data on purpose, so "
-    "the scan recovering it shows the method works on a known answer, and "
-    "does not show how common such clusters are."
+    "Every void in this dataset was planted on purpose, the Southeast cluster "
+    "included, so the scan recovering them shows the method works on a known "
+    "answer, and does not show how common voids or clusters are."
 )
 
 

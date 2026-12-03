@@ -22,7 +22,7 @@ def test_hero_states_basis_denominator_share_and_seeding():
     assert "smaller wholesale amount" in text
     assert "checked 200 authorized item-store pairs; the 4 voids are 2.0%" in text
     assert "$32.3M in annual retail scan sales" in text
-    assert "built into the synthetic data on purpose" in text
+    assert "Every void in this dataset was planted on purpose" in text
 
 
 def test_base_line_published_default_view():
