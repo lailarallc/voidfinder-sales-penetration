@@ -61,6 +61,37 @@ set (canonical creds in cinderhaven-data-platform/.env, gitignored).
 
 [New entries get added here, most recent at the top]
 
+### 2026-12-02: Local Postgres rejected the password in .env
+
+**Attempted:** Started the local Postgres on 5433 to recompute the
+published figures without touching production.
+
+**Why it didn't work:** Password authentication failed for the DATABASE_URL
+in this repo's .env. It is out of step with the local server.
+
+**What we tried instead:** Stopped the server. Read the public page's own
+responses and the vendored canon. Did not try other credentials.
+
+**Status:** Open
+
+**Tags:** postgres, local, env, password, 5433
+
+### 2026-12-02: First seeding sentence claimed more than was proven
+
+**Attempted:** Shipped "Every void in this dataset was planted on purpose"
+(e1976c6).
+
+**Why it didn't work:** Reading the seed script shows it plants both kinds
+of void. It does not show that every void on the page came from it. The
+limit was raised only after the deploy.
+
+**What we tried instead:** "The voids in this dataset were planted" (fcdb3c4).
+Raise a wording's unproven claim before the deploy, not after.
+
+**Status:** Resolved
+
+**Tags:** copy, claims, seed, deploy
+
 ### 2026-07-29 — Adversarial-review workflow returned empty findings, but had crashed
 
 **Attempted:** Ran a 4-agent adversarial-review Workflow over the new

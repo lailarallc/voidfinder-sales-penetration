@@ -9,6 +9,34 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-02 20:25 /wrap: the tool now makes the blog post's caveats
+
+**Started from:** Live tool at 483175f. Blog post rewritten Dec 2 with
+caveats the tool did not make.
+
+**Did:** Added to the hero: retail-vs-wholesale sentence, pairs checked
+(9,176; 1.6%), run-rate share (2.3%), seeding sentence. Labelled
+fixability as judgment in the grid, tooltips, methodology note, glossary
+and Excel. Added the Door Math sentence. Removed em and en dashes from
+rendered text. Shawn chose the sentence over a wholesale figure (revisit
+after the early-2027 restatement). Seeding wording settled in fcdb3c4
+("The voids", not "Every void").
+
+**State:** fcdb3c4 live. 154 tests pass. Live page and Excel total
+$305,294; 1440px and 375px checked. No published figure changed.
+Door Math and the database were not changed.
+
+**Next:** Shawn's other chat updates blog post 9 to match. Siblings left
+open: (1) client_mode.py ranks by fixability with no judgment label and
+still prints dashes; (2) the "Cluster detected" callout and the Excel
+"regional reset failure" hint carry no seeding sentence; (3) the KPI
+loading placeholder changed from a dash to "...", and review.yaml's
+describes check has not been re-run against it; (4) nobody has matched
+the voids row by row to the seed script's list: the 49 never-scanned
+match by count only, the 96 went-dark are not checked.
+
+---
+
 ## 2026-07-29 17:47 — /wrap: cross-surface claim checks (describes:)
 
 **Started from:** Void Finder Tier A, arc complete, live at v29. Open

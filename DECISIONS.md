@@ -177,6 +177,17 @@ sits inside it, and the one place it deviates.
 
 ---
 
+### 2026-12-02: The tool carries the blog post's caveats, with no wholesale figure
+- **Why:** Shawn approved the sentence over a second dollar figure. A wholesale figure needs a new live database read and a signature, and the platform holds two price sources (raw.price_history, and order-line prices that ignore its increases). Revisit after the early-2027 restatement.
+- **Scope:** hero, methodology note, glossary, Excel export
+- **Do not:** Print a wholesale figure without a chosen price source and Shawn's "signed". Do not write "every void was planted" unless the voids are matched row by row to the seed script.
+
+### 2026-12-02: No em or en dash in rendered text
+- **Why:** Shawn's rule for page text, tooltips, export and methodology note. tests/test_caveats.py fails on one in any app/ string except docstrings and log messages.
+- **Scope:** app/ (client_mode.py not yet covered)
+
+---
+
 ## Reversed / Superseded
 
 When a decision is overturned:
