@@ -75,7 +75,7 @@ _COLUMN_DEFS = [
         "minWidth": 140,
         "width": 150,
         "valueFormatter": {"function": "params.value == null ? 'None' : params.value"},
-        "headerTooltip": "Never-scanned voids concentrated in one retailer+region; one reset call fixes many",
+        "headerTooltip": "Ten or more never-scanned voids in one retailer and region; one broker call can check them all",
     },
 ]
 
@@ -130,9 +130,8 @@ def layout(latest_week=None):
                         "Never-scanned share", "kpi-never-share",
                         tooltip=(
                             "Share of open voids that never scanned even "
-                            "once, usually never set on the shelf. A high "
-                            "share points at setup or reset failures rather "
-                            "than everyday out-of-stocks."
+                            "once. A high share says to check shelf "
+                            "placement and item setup before stock levels."
                         ),
                     ),
                 ]
@@ -142,9 +141,9 @@ def layout(latest_week=None):
             html.P(
                 "Where the money sits geographically. Darker states carry "
                 "more void dollars; hover for the exact figure. When the "
-                "colour concentrates in one or two states, the cause is "
-                "usually a single reset or distribution failure (one root "
-                "cause, one fix), not scattered store-level noise.",
+                "colour concentrates in one or two states, start the "
+                "checks there: planogram placement, item setup and "
+                "distribution in those states.",
                 className="chart-footnote",
             ),
             html.P(
@@ -276,7 +275,7 @@ def state_dollars(shown):
 
 
 def _cluster_callout(shown):
-    """Surface the mod-reset story when a cluster is present."""
+    """Surface the largest cluster and what to check when one is present."""
     if shown.empty or shown["cluster_id"].isna().all():
         return None
     clusters = (
@@ -299,8 +298,9 @@ def _cluster_callout(shown):
                 f"{retailer_labels.label(top['chain'])} · {top['region']} has "
                 f"{int(top['pairs'])} "
                 f"never-scanned voids across {int(top['stores'])} stores, "
-                f"${top['dollars']:,.0f} in opportunity. This pattern is a "
-                f"botched shelf reset, not random noise: one reset call "
+                f"${top['dollars']:,.0f} in opportunity. The data shows the "
+                f"concentration, not the cause. Check planogram placement "
+                f"and item setup at these stores first: one broker call "
                 f"covers every store on the list."
             ),
         ],

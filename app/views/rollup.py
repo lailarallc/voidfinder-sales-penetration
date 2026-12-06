@@ -30,22 +30,22 @@ def layout():
             ),
             dcc.Graph(id="rollup-retailer", config={"displayModeBar": False}),
             html.P(
-                "Which retailers your voids sit in. Concentration in one "
-                "banner often traces to that retailer's reset or item-setup "
-                "process.",
+                "Which retailers your voids sit in. When one banner "
+                "carries most of them, check that retailer's planogram "
+                "and item setup for the affected items.",
                 className="chart-footnote",
             ),
             dcc.Graph(id="rollup-region", config={"displayModeBar": False}),
             html.P(
-                "Where voids cluster geographically: the strongest signal "
-                "that a gap is structural rather than random.",
+                "Where voids cluster geographically. A region with many "
+                "voids is where one check covers the most stores.",
                 className="chart-footnote",
             ),
             dcc.Graph(id="rollup-type", config={"displayModeBar": False}),
             html.P(
-                "Never-scanned versus went-dark. A never-scanned-heavy mix "
-                "points at setup failures; a went-dark-heavy mix points at "
-                "out-of-stocks and lost tags.",
+                "Never-scanned versus went-dark. Never-scanned voids call "
+                "for a check of shelf placement and item setup; went-dark "
+                "voids call for a check of stock, facings and shelf tags.",
                 className="chart-footnote",
             ),
         ]

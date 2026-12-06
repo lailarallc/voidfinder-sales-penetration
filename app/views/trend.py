@@ -17,18 +17,17 @@ def takeaway(trend_df) -> str:
     weeks = len(trend_df)
     if last > first:
         return (
-            f"Open voids climbed from {first} to {last} over {weeks} weeks "
-            f"as went-dark stores accumulated. A rising line means store "
-            f"execution is decaying faster than it's being fixed."
+            f"Open voids climbed from {first} to {last} over {weeks} weeks: "
+            f"more voids opened than closed."
         )
     if last < first:
         return (
             f"Open voids fell from {first} to {last} over {weeks} weeks: "
-            f"fixes are outpacing new failures."
+            f"more voids closed than opened."
         )
     return (
-        f"Open voids held at {last} across {weeks} weeks: the gap is "
-        f"structural, not seasonal, and it will not close on its own."
+        f"Open voids held at {last} across {weeks} weeks: as many voids "
+        f"closed as opened."
     )
 
 

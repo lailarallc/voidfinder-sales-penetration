@@ -159,10 +159,10 @@ def _action_for(row) -> str:
     if row["void_type"] == "never_scanned":
         if pd.notna(row.get("cluster_id")):
             return (
-                "Part of a regional reset failure: confirm the item was "
-                "set to planogram; one reset call covers the whole cluster."
+                "Part of a cluster in one retailer and region: confirm the "
+                "item was set to planogram; one call can check the whole cluster."
             )
-        return "Authorized but never set: confirm shelf placement and tag."
+        return "Authorized, never scanned: confirm shelf placement and tag."
     if row["void_weeks"] > 12:
         return "Dark for months: verify item still has a home; re-cut PO if delisted in error."
     return "Was selling, stopped: check for phantom OOS, lost facing, or tag pull."
