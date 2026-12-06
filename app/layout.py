@@ -149,15 +149,17 @@ def build_hero(voids, as_of=None, period_label=None, pairs_checked=None):
         children.append(
             html.P(
                 [
-                    "The largest single pattern, ",
+                    "The largest single pattern is ",
                     html.Strong(
-                        f"{len(top)} never-scanned voids clustered in "
+                        f"{len(top)} never-scanned voids in "
                         f"the {chain}'s {region} region "
                         f"(${top['void_dollars'].sum():,.0f})"
                     ),
-                    ", is the signature of a botched shelf reset, not "
-                    "random bad luck. That's one phone call to one broker, "
-                    f"not {stores}. {SEEDED_CLUSTER_NOTE}",
+                    ". The data shows where these voids sit, not why. "
+                    "Ask the broker for that region to check whether the "
+                    "item was set to planogram and set up at all "
+                    f"{top['store_id'].nunique()} stores. One call covers "
+                    f"the pattern. {SEEDED_CLUSTER_NOTE}",
                 ],
                 className="hero-action",
             )
@@ -214,17 +216,16 @@ _GLOSSARY = [
     ),
     (
         "Never-scanned void",
-        "Authorized, but never scanned even once. Almost always means "
-        "the product was never physically set on the shelf: a botched "
-        "planogram reset or a failed new-item setup. These cluster (one "
-        "region, one reset), which is why they're the highest-value "
-        "fix.",
+        "Authorized, but never scanned even once. The data does not say "
+        "why. Check first whether the item was set on the shelf and set "
+        "up in the store's system. Ten or more in one retailer and region "
+        "are flagged as a cluster, because one call can check them all.",
     ),
     (
         "Went-dark void",
-        "Was scanning, then stopped. Usually a multi-week out-of-stock, "
-        "a lost shelf tag, or an item deleted locally at the store. "
-        "These tend to be scattered rather than clustered.",
+        "Was scanning, then stopped. The data does not say why. Check "
+        "stock on hand, shelf facings, the shelf tag and whether the "
+        "item is still active at the store.",
     ),
     (
         "Dollarized opportunity",
@@ -257,11 +258,9 @@ _GLOSSARY = [
     (
         "Fixability",
         "A weight for how likely a single broker visit resolves the void. "
-        "Never-scanned is 90% (a missed shelf set, usually one visit), "
-        "raised to 95% inside a cluster (one call can fix many stores). "
-        "Went-dark is 70% up to 12 weeks and 50% after that (stale, "
-        "harder to resolve). These weights are judgment, not measured "
-        "rates.",
+        "Never-scanned is 90%, raised to 95% inside a cluster. "
+        "Went-dark is 70% up to 12 weeks and 50% after that. These "
+        "weights are judgment, not measured rates.",
     ),
 ]
 

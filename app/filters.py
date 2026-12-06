@@ -189,9 +189,9 @@ def build_filter_bar(retailer_options, region_options, week_bounds=None):
                     html.Label(
                         "Void type", htmlFor="filter-void-type",
                         title=(
-                            "Never-scanned (likely never set on the shelf) "
+                            "Never-scanned (authorized, never scanned) "
                             "versus went-dark (was selling, then stopped). The "
-                            "fix differs by type, so the split is worth "
+                            "checks differ by type, so the split is worth "
                             "watching."
                         ),
                     ),

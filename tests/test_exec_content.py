@@ -76,19 +76,26 @@ def test_hero_subhead_scopes_the_dollar_total_to_the_reporting_period():
 def test_hero_action_names_the_top_cluster_when_present():
     text = _text(build_hero(_voids_frame(), AS_OF))
     assert (
-        "2 never-scanned voids clustered in the conventional grocer's "
-        "Southeast region" in text
+        "The largest single pattern is 2 never-scanned voids in the "
+        "conventional grocer's Southeast region ($3,000)." in text
     )
     assert "Kroger" not in text
-    assert "($3,000)" in text
-    assert "one phone call to one broker, not 4." in text
+    assert "set up at all 2 stores. One call covers the pattern." in text
+
+
+def test_hero_states_no_cause_for_the_cluster():
+    # The data shows where voids sit; it cannot know why (owner, 2026-12-06).
+    text = _text(build_hero(_voids_frame(), AS_OF))
+    assert "not why" in text
+    for phrase in ("botched", "signature", "not random", "reset failure"):
+        assert phrase not in text
 
 
 def test_hero_omits_action_line_when_no_cluster():
     voids = _voids_frame()
     voids["cluster_id"] = None
     text = _text(build_hero(voids, AS_OF))
-    assert "botched shelf reset" not in text
+    assert "largest single pattern" not in text
     assert "$3,750 in lost retail scan sales" in text
 
 
@@ -153,19 +160,20 @@ def _trend(counts):
 def test_takeaway_reads_rising_when_last_exceeds_first():
     text = takeaway(_trend([84, 90, 100, 114]))
     assert "climbed from 84 to 114 over 4 weeks" in text
-    assert "decaying faster" in text
+    assert "more voids opened than closed" in text
 
 
 def test_takeaway_reads_falling_when_last_below_first():
     text = takeaway(_trend([114, 100, 90]))
     assert "fell from 114 to 90" in text
-    assert "outpacing" in text
+    assert "more voids closed than opened" in text
 
 
-def test_takeaway_reads_structural_when_flat():
+def test_takeaway_reads_net_zero_when_flat():
     text = takeaway(_trend([100, 90, 100]))
     assert "held at 100" in text
-    assert "structural" in text
+    assert "as many voids closed as opened" in text
+    assert "structural" not in text
 
 
 def test_takeaway_empty_when_no_trend():
