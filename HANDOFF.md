@@ -9,6 +9,16 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-06 21:30 — /wrap: unsourced claims, retailer names, kit removal (batch rulings)
+
+**Started from:** Job 3: cause statements about voids.
+
+**Did:** PR 2 (merged tonight by Shawn): fourteen cause statements rewritten across layout.py (hero, glossary), views/exceptions.py, views/rollup.py, views/trend.py, filters.py and export.py so the tool says where voids sit, not why. New test `test_hero_states_no_cause_for_the_cluster`. 155 tests pass.
+
+**State:** main has PR 2. Local branch `fix/void-cause-language` deleted, worktree removed.
+
+**Next:** Nothing open from this session.
+
 ## 2026-12-02 20:25 /wrap: the tool now makes the blog post's caveats
 
 **Started from:** Live tool at 483175f. Blog post rewritten Dec 2 with
