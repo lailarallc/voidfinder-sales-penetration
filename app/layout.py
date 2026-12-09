@@ -64,8 +64,7 @@ SYNTHETIC_DATA_DISCLOSURE = (
     "Built on Cinderhaven Provisions, a synthetic specialty food brand "
     "doing ~$32.3M/yr at retail ($99M scanned over three years; 50 SKUs, "
     "6 retailers, 640 doors). The company is invented; the void-detection "
-    "logic, the comparable-store dollarization, and the math are exactly "
-    "what a real engagement uses."
+    "logic, the comparable-store dollarization, and the math are real."
 )
 
 
