@@ -608,7 +608,7 @@
 .kpi-card--primary {
   flex: 1.3 1 190px;
   background: #ffffff;
-  border-top: 3px solid var(--ll-red-42, #cc100a); /* ink, not paint */
+  border-top: 3px solid #1f6b57; /* ink, not paint */
   padding: 16px;
 }
 /* Type comes from .ll-benchmark-value (frame >= v1.2.0), applied alongside this
@@ -644,7 +644,7 @@
 }
 
 .cluster-callout {
-  border-left: 3px solid #cc100a; /* Red-42 — ink, not paint */
+  border-left: 3px solid #1f6b57; /* logo green — ink, not paint */
   padding: 10px 14px;
   margin: 0 0 16px;
   font-family: 'Source Sans 3', Helvetica, Arial, sans-serif;
@@ -714,7 +714,7 @@
   max-width: var(--ll-content-measure, 720px);
   margin: 28px 0 0;
   padding-left: 12px;
-  border-left: 1px solid var(--ll-red-42, #cc100a);
+  border-left: 1px solid #1f6b57;
 }
 
 .hero-eyebrow-flag {
@@ -758,7 +758,7 @@
 }
 
 .hero-action {
-  border-left: 3px solid var(--ll-red-42, #cc100a); /* ink, not paint */
+  border-left: 3px solid #1f6b57; /* ink, not paint */
   background: var(--ll-london-95, #f2f2f2);
   padding: 10px 14px;
   font-family: var(--ll-sans, 'Source Sans 3', Helvetica, Arial, sans-serif);
