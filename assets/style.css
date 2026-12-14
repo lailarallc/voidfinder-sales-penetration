@@ -703,8 +703,9 @@
 
 /* Synthetic-data disclosure. Sits above the hero, not in the footer:
    a reader should know what the numbers are before reading them, not
-   after. Red-42 is ink here — a 1px rule and the flag text — never a
-   background fill. */
+   after. Red-42 is ink here — a 1px rule, never a background fill. The
+   flag text is a small uppercase label, so it takes Hong Kong-25 on the
+   light canvas (design-system ruling 2026-12-14). */
 .hero-eyebrow {
   font-family: var(--ll-sans, 'Source Sans 3', Helvetica, Arial, sans-serif);
   font-size: 13px;
@@ -717,7 +718,7 @@
 }
 
 .hero-eyebrow-flag {
-  color: var(--ll-red-42, #cc100a);
+  color: var(--ll-hk-25, #0e6e5a);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
