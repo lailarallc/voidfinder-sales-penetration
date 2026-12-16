@@ -135,8 +135,19 @@ def window_as_of(window):
     the latest week; a Custom range can end earlier, and then voids,
     dollars and the trend must all be computed as of that end, not the
     latest week (otherwise a void opened after the window is booked
-    inside it)."""
-    return window["end"] if window else None
+    inside it). The end is snapped to the last data week at or before
+    it: the date picker accepts any day, and a mid-week as-of would put
+    a non-week date in the "week ending" labels, let the trend's last
+    point (a data week) disagree with the exception report, and give
+    every day its own cache entry."""
+    if not window or window["end"] is None:
+        return None
+    weeks = all_weeks()
+    if weeks is None or len(weeks) == 0:
+        return None
+    end = np.datetime64(pd.Timestamp(window["end"]))
+    idx = np.searchsorted(weeks, end, side="right") - 1
+    return pd.Timestamp(weeks[max(idx, 0)])
 
 
 def pairs_checked(as_of=None) -> int:
