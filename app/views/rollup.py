@@ -62,15 +62,17 @@ def register_callbacks():
     )
     def _populate(filter_json):
         state = parse_state(filter_json)
-        voids = data.get_voids(state["void_weeks_n"], state["slow_mover_min"])
-        shown = apply_display_filters(voids, state)
-
         # The rollup counts only the void dollars that accrued inside the
         # selected period — a void opened before the window still counts,
-        # but only for its in-period weeks.
+        # but only for its in-period weeks. Voids are found as of the
+        # period end, so a Custom range ending early sees its own voids.
         window = data.period_window(
             state["period"], state.get("custom_start"), state.get("custom_end"),
         )
+        voids = data.get_voids(
+            state["void_weeks_n"], state["slow_mover_min"], data.window_as_of(window),
+        )
+        shown = apply_display_filters(voids, state)
         if window:
             shown = calculations.apply_period(shown, window["period_weeks"])
 

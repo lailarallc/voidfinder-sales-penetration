@@ -353,14 +353,16 @@ def register_layout():
         # retailer/region/type display filters — the hero always
         # describes the full picture.
         state = parse_state(filter_json)
-        voids = data.get_voids(state["void_weeks_n"], state["slow_mover_min"])
         # The hero's "lost so far" dollars follow the selected period so
         # they always agree with the Exception Report KPI. Counts and the
-        # run-rate stay latest-week snapshots (run-rate is a forward
-        # projection off weekly velocity, untouched by the window).
+        # run-rate are snapshots at the period end (the latest week for
+        # every preset; a Custom range can end earlier). Run-rate is a
+        # forward projection off weekly velocity, untouched by the window.
         window = data.period_window(
             state["period"], state.get("custom_start"), state.get("custom_end"),
         )
+        as_of = data.window_as_of(window)
+        voids = data.get_voids(state["void_weeks_n"], state["slow_mover_min"], as_of)
         if window:
             voids = calculations.apply_period(voids, window["period_weeks"])
         # The why-panel's recoverable figure is the same period-scoped
@@ -368,8 +370,8 @@ def register_layout():
         total = float(voids["void_dollars"].sum()) if not voids.empty else 0.0
         return (
             build_hero(
-                voids, data.as_of_week(), window["label"] if window else None,
-                data.pairs_checked(),
+                voids, as_of or data.as_of_week(), window["label"] if window else None,
+                data.pairs_checked(as_of),
             ),
             why_opportunity_line(total),
             why_run_rate_line(voids),

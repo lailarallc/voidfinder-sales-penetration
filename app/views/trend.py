@@ -85,6 +85,7 @@ def register_callbacks():
         trend = data.get_trend(
             state["void_weeks_n"], state["slow_mover_min"],
             trend_weeks=trend_weeks,
+            as_of=data.window_as_of(window),
         )
         caption = takeaway(trend)
         if caption:

@@ -106,8 +106,9 @@ def all_weeks():
 
 def period_window(period, custom_start=None, custom_end=None):
     """Resolve the selected reporting period against the real week grid.
-    Every period ends at the latest data week (a Custom range supplies
-    its own end). Returns resolve_period's dict, or None with no data."""
+    Every preset ends at the latest data week; a Custom range supplies
+    its own end, which callers pass on as the as-of (window_as_of).
+    Returns resolve_period's dict, or None with no data."""
     weeks = all_weeks()
     if weeks is None or len(weeks) == 0:
         return None
@@ -117,25 +118,49 @@ def period_window(period, custom_start=None, custom_end=None):
     )
 
 
-def pairs_checked() -> int:
+def _as_of_key(as_of):
+    """Normalize an as-of date for cache keys and engine calls. None,
+    or any date at or after the latest data week, means the latest
+    week, so every preset period shares one cache entry."""
+    if as_of is None:
+        return None
+    latest = as_of_week()
+    if latest is None or pd.Timestamp(as_of) >= latest:
+        return None
+    return pd.Timestamp(as_of)
+
+
+def window_as_of(window):
+    """The as-of date a resolved period implies: its end. Presets end at
+    the latest week; a Custom range can end earlier, and then voids,
+    dollars and the trend must all be computed as of that end, not the
+    latest week (otherwise a void opened after the window is booked
+    inside it)."""
+    return window["end"] if window else None
+
+
+def pairs_checked(as_of=None) -> int:
     """Authorized item-store pairs in force at the as-of week: the base
     the void count is drawn from. Same filter find_voids starts from."""
     f = _load_frames()
     if f["auth"].empty or f["scans"].empty:
         return 0
-    return len(calculations._active_auth(f["auth"], as_of_week()))
+    return len(calculations._active_auth(f["auth"], _as_of_key(as_of) or as_of_week()))
 
 
-def get_voids(void_weeks_n: int, slow_mover_min: float) -> pd.DataFrame:
+def get_voids(void_weeks_n: int, slow_mover_min: float, as_of=None) -> pd.DataFrame:
     """Cached exception list for a parameter combination, computed as of
-    the latest data week, with product names merged on for display."""
-    key = (void_weeks_n, slow_mover_min)
+    `as_of` (default: the latest data week), with product names merged
+    on for display."""
+    as_of = _as_of_key(as_of)
+    key = (void_weeks_n, slow_mover_min, as_of)
     if key not in _void_cache:
         f = _load_frames()
         if f["stores"].empty or f["auth"].empty or f["scans"].empty:
             return calculations._empty_result()
         voids = calculations.find_voids(
             f["stores"], f["auth"], f["scans"],
+            as_of=as_of,
             void_weeks_n=void_weeks_n,
             slow_mover_min_weekly_units=slow_mover_min,
         )
@@ -146,15 +171,17 @@ def get_voids(void_weeks_n: int, slow_mover_min: float) -> pd.DataFrame:
 
 
 def get_trend(
-    void_weeks_n: int, slow_mover_min: float, trend_weeks: int = 26
+    void_weeks_n: int, slow_mover_min: float, trend_weeks: int = 26, as_of=None
 ) -> pd.DataFrame:
-    key = (void_weeks_n, slow_mover_min, trend_weeks)
+    as_of = _as_of_key(as_of)
+    key = (void_weeks_n, slow_mover_min, trend_weeks, as_of)
     if key not in _trend_cache:
         f = _load_frames()
         if f["stores"].empty or f["auth"].empty or f["scans"].empty:
             return pd.DataFrame(columns=["week_ending", "void_count"])
         _trend_cache[key] = calculations.void_trend(
             f["stores"], f["auth"], f["scans"],
+            as_of=as_of,
             void_weeks_n=void_weeks_n,
             slow_mover_min_weekly_units=slow_mover_min,
             trend_weeks=trend_weeks,

@@ -185,7 +185,11 @@ def register_callbacks():
     )
     def _populate(filter_json):
         state = parse_state(filter_json)
-        voids = data.get_voids(state["void_weeks_n"], state["slow_mover_min"])
+        window = data.period_window(
+            state["period"], state.get("custom_start"), state.get("custom_end"),
+        )
+        as_of = data.window_as_of(window) or data.as_of_week()
+        voids = data.get_voids(state["void_weeks_n"], state["slow_mover_min"], as_of)
         if voids.empty and not data.data_available():
             empty_map = charts.state_choropleth(None, "Void dollars by state")
             return [], "n/a", "n/a", "n/a", "n/a", "n/a", no_data_notice(), empty_map, ""
@@ -196,9 +200,6 @@ def register_callbacks():
         # Opportunity and Priority columns, the map, and the cluster
         # callout all count only the dollars that accrued inside the
         # selected period. The rollup and the workbook clip the same way.
-        window = data.period_window(
-            state["period"], state.get("custom_start"), state.get("custom_end"),
-        )
         if window:
             shown = calculations.apply_period(shown, window["period_weeks"])
 
@@ -215,7 +216,6 @@ def register_callbacks():
             state_dollars(shown), "Void dollars by state"
         )
 
-        as_of = data.as_of_week()
         as_of_str = as_of.strftime("%Y-%m-%d") if as_of is not None else "n/a"
         note = (
             f"Methodology: a void is an authorized item with zero scans for "
