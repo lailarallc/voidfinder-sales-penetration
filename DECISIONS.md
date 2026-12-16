@@ -186,6 +186,23 @@ sits inside it, and the one place it deviates.
 - **Why:** Shawn's rule for page text, tooltips, export and methodology note. tests/test_caveats.py fails on one in any app/ string except docstrings and log messages.
 - **Scope:** app/ (client_mode.py not yet covered)
 
+### 2026-12-16: Every surface computes voids as of the selected period's end, snapped to a data week
+- **Why:** A Custom range ending early found voids as of the latest week and only clipped dollars by week count, so voids opened after the window were booked inside it (2026-09-23 audit Critical). `data.window_as_of(window)` now feeds `get_voids`, `get_trend` and `pairs_checked` in the hero, exception report, rollup, trend and workbook. The end is snapped to the last data week at or before it, because the date picker accepts any day. Presets end at the latest week and normalize to the same cache key, so no published figure moved (golden lock unchanged). Decided under the /improve batch fork policy as a bug fix; for Shawn's after-the-fact review.
+- **Scope:** app/data.py, app/layout.py, app/views/*.py, app/export.py
+- **Do not:** Call `data.get_voids`, `data.get_trend` or `data.pairs_checked` from any of the five period-scoped callbacks (layout `_populate_hero`, views/exceptions, views/rollup, views/trend, export `_download`), or a new one, without passing `data.window_as_of(window)`.
+
+### 2026-12-16: The trend counts a pair for the weeks it was authorized, not only pairs authorized at as-of
+- **Why:** `void_trend` dropped pairs deauthorized mid-window from every earlier week they were voids. It now takes auths in force at any point in the window and checks each week against the deauthorization date. The final point still equals the exception report count. Assumes a pair's authorization intervals never overlap; not checked against cinderhaven-db (no DB access in this pass).
+- **Scope:** app/calculations.py `void_trend`
+
+### 2026-12-16: CI runs the full suite; deploy gating left for Shawn
+- **Why:** golden.yml and client-mode.yml ran 19 of 155 tests. New tests.yml runs `python -m pytest -q`, credential-free. Gating the Fly deploy on it and pinning `setup-flyctl@master` both edit the production deploy workflow, so they were left as Needs you items (safe default: don't change it).
+- **Scope:** .github/workflows/
+
+### 2026-12-16: Safe defaults taken for owner-class items (/improve batch)
+- **Why:** The batch runs without questions. Left unchanged and listed under Needs you in HANDOFF.md: deploy gating and flyctl pin; the ANNUAL_SALES_BASIS label (code comment says trailing-52-week, value is canonical trailing_12m = CY2025); the four Dec 2 copy siblings (client_mode fixability label and dashes, seeding sentence on the cluster callout and Excel hint, KPI placeholder describes check, row-by-row seed match).
+- **Scope:** global
+
 ---
 
 ## Reversed / Superseded
