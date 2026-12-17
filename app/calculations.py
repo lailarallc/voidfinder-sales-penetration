@@ -460,8 +460,19 @@ def void_trend(
         as_of = scans["week_ending"].max()
     weeks = _week_grid(scans, as_of)
     pos_scans = _positive_scans(scans, as_of)
+    trend_grid = weeks[-trend_weeks:]
 
-    live_auth = _active_auth(auth, as_of)
+    # Every authorization in force at any point in the trend window, not
+    # only at as_of: a pair deauthorized mid-window was still a void in
+    # the weeks before its deauthorization. Each week then checks the
+    # pair was authorized that week, so the final point still matches
+    # find_voids (which uses auths in force at as_of).
+    deauth = auth["deauthorized_date"]
+    live_auth = auth.loc[
+        (auth["authorized_date"] <= as_of)
+        & (deauth.isna() | (deauth > trend_grid[0])),
+        ["sku", "store_id", "authorized_date", "deauthorized_date"],
+    ]
     last_scan = (
         pos_scans.groupby(["sku", "store_id"], as_index=False, observed=True)["week_ending"]
         .max()
@@ -485,7 +496,6 @@ def void_trend(
         & (pairs["median_weekly_units"] >= slow_mover_min_weekly_units)
     ]
 
-    trend_grid = weeks[-trend_weeks:]
     grid_idx = np.searchsorted(weeks, trend_grid, side="right")
     counts = np.zeros(len(trend_grid), dtype=int)
 
@@ -498,6 +508,8 @@ def void_trend(
         auth_start = np.searchsorted(weeks, auth64, side="left")
         sw = scan_map.get((row.sku, row.store_id))
         authorized = trend_grid >= auth64
+        if pd.notna(row.deauthorized_date):
+            authorized &= trend_grid < np.datetime64(row.deauthorized_date)
         if sw is None or len(sw) == 0:
             start = np.full(len(trend_grid), auth_start)
         else:

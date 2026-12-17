@@ -9,6 +9,30 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-16 /improve batch pass (subagent, no questions)
+
+**Branch / worktree:** `claude/improve-2026-12-16` at
+`C:/Users/mssha/projects/active/voidfinder-sales-penetration-improve-2026-12-16`.
+Local commits only, not pushed or merged.
+
+**Did:**
+- Custom period ending before the latest week now finds voids, dollars, trend and pairs-checked as of its end, snapped to the last data week (Sept audit Critical). Presets unchanged; golden lock passes.
+- Trend counts pairs deauthorized mid-window in the weeks before deauthorization.
+- New tests.yml runs the full suite in CI; client-mode.yml hint now names the org secret, comments say v0.2.2, URL is lailarallc.
+- ruff clean; CLAUDE.md stack line current.
+- ce-code-review (report-only): one P2 fixed (mid-week as-of snap), as-of tests tightened.
+- Tests 155 -> 161 pass. gitleaks: 3 history findings, all placeholders.
+
+**Needs you:**
+1. Gate fly-deploy.yml on the test jobs and pin `superfly/flyctl-actions/setup-flyctl@master` to a tag. Both edit the production deploy workflow. Recommend: yes to both.
+2. `ANNUAL_SALES_BASIS` (app/layout.py): comment says trailing-52-week; the value is canonical trailing_12m, which equals CY2025 ($32.3M), not a TTM through 2025-12-27. Recommend: keep the figure, fix the comment only.
+3. Dec 2 copy siblings still open: client_mode.py fixability judgment label and dashes; seeding sentence on the cluster callout and Excel hint; re-run review.yaml describes after the KPI placeholder change; row-by-row match of voids to the seed script. Recommend: one copy session.
+4. Degenerate Custom range with no data week inside it (period_weeks 0) shows N voids at $0 and a full-history trend. Pre-existing. Recommend: force at least one week.
+
+**Next:** Review the branch and merge (main deploys to Fly on push). Shared checkout sits on `labels-teal-2026-12-14` (left alone).
+
+---
+
 ## 2026-12-06 21:30 — /wrap: unsourced claims, retailer names, kit removal (batch rulings)
 
 **Started from:** Job 3: cause statements about voids.

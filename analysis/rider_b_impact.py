@@ -125,7 +125,6 @@ def _apply_voids(stores, auth, scans):
                         min(WENT_DARK_PAIRS, len(candidates)))
 
     scans2 = scans.copy()
-    week_index = {w: i for i, w in enumerate(weeks)}
     for sku, store in picked:
         dark_weeks = rng.randint(WENT_DARK_MIN_WEEKS, WENT_DARK_MAX_WEEKS)
         cutoff_idx = len(weeks) - dark_weeks

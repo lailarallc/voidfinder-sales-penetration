@@ -213,16 +213,21 @@ def register_export_callback():
         if ctx.triggered_id != "btn-download-workbook" or not n_clicks:
             return None
         state = parse_state(filter_json)
-        voids = data.get_voids(state["void_weeks_n"], state["slow_mover_min"])
-        shown = apply_display_filters(voids, state)
         # The period is resolved here, where the week grid is available;
         # generate_workbook stays pure so the export is unit-testable.
+        # Voids are found as of the period end (earlier than the latest
+        # week only for a Custom range).
         window = data.period_window(
             state["period"], state.get("custom_start"), state.get("custom_end"),
         )
+        as_of = data.window_as_of(window)
+        voids = data.get_voids(state["void_weeks_n"], state["slow_mover_min"], as_of)
+        shown = apply_display_filters(voids, state)
         params = dict(state)
         if window:
             params["period_weeks"] = window["period_weeks"]
             params["period_label"] = window["label"]
-        payload = generate_workbook(shown, data.get_addresses(), data.as_of_week(), params)
+        payload = generate_workbook(
+            shown, data.get_addresses(), as_of or data.as_of_week(), params,
+        )
         return dcc.send_bytes(payload, "voidfinder-broker-work-list.xlsx")

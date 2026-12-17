@@ -1,0 +1,29 @@
+name: tests
+
+# Runs the full pytest suite. golden.yml gates only the demo golden lock
+# and client-mode.yml only the client-mode suite; this job covers the
+# rest (calculations, period, export, caveats, app shell). Credential-
+# free: the client-mode tests importorskip lailara_engagement, and no
+# test opens a database (no DATABASE_URL is set here).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Full test suite
+        run: python -m pytest -q

@@ -2,7 +2,6 @@
 database completely absent — the Spin Rate 503 lesson."""
 
 import importlib
-import os
 import sys
 
 

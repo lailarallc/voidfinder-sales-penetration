@@ -7,7 +7,6 @@ generated on the fly — no client identifiers, no committed data.
 """
 from __future__ import annotations
 
-import datetime as _dt
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -173,7 +172,8 @@ def test_excel_mangled_store_id_recovered_as_text(tmp_path):
     # Rebuild the store file as XLSX with a numeric store id Excel widened to float.
     stores = pd.read_csv(stp, dtype=str)
     xp = tmp_path / "stores.xlsx"
-    wb = Workbook(); ws = wb.active
+    wb = Workbook()
+    ws = wb.active
     ws.append(list(stores.columns))
     for _, r in stores.iterrows():
         ws.append([r[c] for c in stores.columns])
@@ -196,9 +196,12 @@ def test_client_headers_mapped_via_engagement_yml(tmp_path):
     scans = scans.rename(columns={
         "store_id": "Store #", "sku": "Item Code", "week_ending": "Wk End",
         "units_sold": "Scan Units", "dollars_sold": "Scan $"})
-    sp = tmp_path / "scans.csv"; scans.to_csv(sp, index=False)
-    ap = tmp_path / "auth.csv"; auth.to_csv(ap, index=False)
-    stp = tmp_path / "stores.csv"; stores.to_csv(stp, index=False)
+    sp = tmp_path / "scans.csv"
+    scans.to_csv(sp, index=False)
+    ap = tmp_path / "auth.csv"
+    auth.to_csv(ap, index=False)
+    stp = tmp_path / "stores.csv"
+    stores.to_csv(stp, index=False)
     cfg = _write_config(tmp_path, columns={
         "store_id": "Store #", "sku": "Item Code", "week_ending": "Wk End",
         "units_sold": "Scan Units", "dollars_sold": "Scan $"})

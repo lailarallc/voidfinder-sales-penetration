@@ -545,3 +545,18 @@ def test_trend_respects_authorization_start():
     assert t[WEEKS[9]] == 0
     assert t[WEEKS[12]] == 0  # 3 weeks authorized
     assert t[WEEKS[13]] == 1  # 4 weeks authorized, zero scans
+
+def test_trend_keeps_a_pair_deauthorized_mid_window_before_its_deauth():
+    # Never-scanned pair authorized long ago, deauthorized at week 15.
+    # Not a void as of the latest week (no longer authorized), but it was
+    # one in the weeks before deauthorization and the trend must say so.
+    stores, auth, scans = build_world(
+        extra_stores=[("nv", "RET-KROGER", "Kroger", "Southeast", "GA", "medium")],
+        extra_auth=[(SKU, "nv", EARLY, WEEKS[14])],
+    )
+    assert find_voids(stores, auth, scans, void_weeks_n=4).empty
+    trend = void_trend(stores, auth, scans, void_weeks_n=4, trend_weeks=20)
+    t = trend.set_index("week_ending")["void_count"]
+    assert t[WEEKS[13]] == 1  # authorized, never scanned
+    assert t[WEEKS[14]] == 0  # deauthorized on this date
+    assert t[WEEKS[19]] == 0

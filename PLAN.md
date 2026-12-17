@@ -138,6 +138,41 @@ remove a marker without doing the fix.
 
 ---
 
+## Improvement arc: 2026-12-16 /improve pass (complete on branch)
+
+**Goal:** Improvement pass: fix the Custom-period dollars Critical and the
+trend deauthorization bug, put the full suite in CI, clear stale CI and
+CLAUDE.md text.
+
+**Why this arc, why now:** Scheduled review (due 2026-12-22, run in the
+2026-12-16 batch). Owner concerns taken from the 2026-09-23 audit and the
+2026-12-02 HANDOFF siblings (no interview). Audit confirmed the Sept
+Critical was still live.
+
+**Tasks:**
+- [x] Compute voids, dollars, trend and pairs-checked as of a Custom period's end, snapped to a data week
+- [x] Trend counts pairs deauthorized mid-window for the weeks before deauthorization
+- [x] Full pytest suite in CI (tests.yml)
+- [x] client-mode.yml: org-secret hint, v0.2.2 comments, lailarallc URL
+- [x] ruff clean (7 errors)
+- [x] CLAUDE.md stack line (Dash 4.2, Plotly 6.8, wsgi entry)
+
+**Out of scope:** Deploy gating and flyctl pin (production workflow, Needs
+you). ANNUAL_SALES_BASIS label (figure, owner). Dec 2 copy siblings
+(Shawn's wording). Degenerate Custom range with no data week inside it
+(period_weeks 0: $0 dollars, trend spans all history; pre-existing, needs
+a UX call between reject, swap or minimum one week). Callback-level
+wiring tests for the five period-scoped surfaces. Cache eviction for
+custom as-of entries (now bounded by data weeks). Sensitivity band
+(backlog). Loose voidfinder-fable-brief.md in root.
+
+**Definition of done:** 161 tests pass with the CI commands; ruff check .
+clean; canonical drift gate clean; a Custom range ending at WEEKS[12] in
+tests excludes a void that opened later and books an earlier void at its
+exact in-window dollars.
+
+---
+
 ## Arc history
 
 When an arc completes, archive its goal, completion date, and outcome
@@ -180,3 +215,10 @@ rolling `review.yaml` + `describes:` out to the other 11 tools then.
 - **Verified OK:** 126/126 tests pass locally; canonical drift gate clean; last CI runs (2026-09-05) all green incl. deploy; `.env` ignored and excluded from Docker context; client-mode HTML escapes client data.
 - **Action taken:** Audit only — no fixes this session. Manual security/code-quality/data-correctness pass replaced the automated /security-review, /ce:review, and data-science-reviewer.
 - **Next review:** 2026-12-22
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (/improve due batch, no interview)
+- **What was reviewed:** code, tests, CI workflows, workflow files, secrets history (gitleaks), ce-code-review (6 personas, report-only)
+- **What was fixed:** Custom-period as-of Critical (voids/dollars/trend/pairs as of the snapped period end); trend deauthorization; full suite in CI; client-mode.yml stale text; 7 ruff errors; CLAUDE.md stack line
+- **Deferred:** deploy gating + flyctl pin, ANNUAL_SALES_BASIS label, Dec 2 copy siblings (owner); period_weeks 0 range, callback wiring tests, cache eviction (see arc Out of scope)
+- **Next review:** 2027-01-13

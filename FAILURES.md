@@ -61,6 +61,18 @@ set (canonical creds in cinderhaven-data-platform/.env, gitignored).
 
 [New entries get added here, most recent at the top]
 
+### 2026-12-16: An edit script read UTF-8 source as cp1252
+
+**Attempted:** Applied CRLF-preserving string replacements with Python's
+`open(p, newline='')`, no encoding given.
+
+**Why it didn't work:** On Windows the default is cp1252, so an em dash in
+a comment decoded as three characters and the anchor text did not match.
+The assertion stopped the script before it wrote that file; the files
+already written round-tripped byte for byte (checked with git diff).
+
+**What was tried next:** `encoding='utf-8'` on every read and write.
+
 ### 2026-12-02: Local Postgres rejected the password in .env
 
 **Attempted:** Started the local Postgres on 5433 to recompute the

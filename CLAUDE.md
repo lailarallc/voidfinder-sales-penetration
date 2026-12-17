@@ -19,11 +19,12 @@ Tier: Heavy
 ## Stack and tools
 
 - Primary language: Python 3.11
-- Key packages/libraries: Dash 3.x, Plotly 6.0, pandas, psycopg2,
+- Key packages/libraries: Dash 4.2, Plotly 6.8, pandas, psycopg2,
   dash-ag-grid
 - Database: cinderhaven-db (SSOT Postgres); credentials synced from
   cinderhaven-data-platform/.env (gitignored)
-- Entry point: app.py (Gunicorn in production)
+- Entry point: wsgi.py (`python wsgi.py` locally, `gunicorn wsgi:server`
+  in production)
 - Other tools: Docker, Fly.io (shared-cpu-1x, iad); mirrors the Spin
   Rate shell — clone it, don't reinvent
 
