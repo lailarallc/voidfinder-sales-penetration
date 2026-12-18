@@ -502,3 +502,15 @@ prior sessions. .env files gitignored, no code changes to commit.
 publish still awaiting Shawn's OK.
 
 ---
+
+## 2026-12-17 22:36
+
+**What changed:** A dead pooled database connection is now retried, so the first load after a database restart has data (PR #8).
+
+**Why:** After a cinderhaven-db restart, `/ready` returned 503 once and the first page load could come up empty. Spin Rate already had the retry; `/ready` had its own query path with the same fault.
+
+**State:** Deployed as Fly release v57; `/ready` reports database and data OK. 7 new tests in `tests/test_db.py`. Not yet seen through a live database restart.
+
+**Next:** Nothing open from this change.
+
+---
