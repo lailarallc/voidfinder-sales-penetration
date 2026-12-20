@@ -12,6 +12,7 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  workflow_call: # the deploy runs this before it ships
 
 jobs:
   tests:
