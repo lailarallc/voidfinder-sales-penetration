@@ -56,6 +56,15 @@ WENT_DARK_STALE_WEEKS = 12
 CLUSTER_MIN_PAIRS = 10
 CLUSTER_FIXABILITY_BOOST = 0.05
 
+# The voids are planted, so a recovered cluster proves the method on a
+# known answer, not how often clusters happen. Every surface that names
+# the cluster carries this sentence.
+SEEDED_CLUSTER_NOTE = (
+    "The voids in this dataset were planted on purpose, the Southeast cluster "
+    "included, so the scan recovering them shows the method works on a known "
+    "answer, and does not show how common voids or clusters are."
+)
+
 _BASIS_LADDER = ["tier_region", "tier", "region", "all"]
 
 

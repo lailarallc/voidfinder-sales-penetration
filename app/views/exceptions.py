@@ -301,7 +301,8 @@ def _cluster_callout(shown):
                 f"${top['dollars']:,.0f} in opportunity. The data shows the "
                 f"concentration, not the cause. Check planogram placement "
                 f"and item setup at these stores first: one broker call "
-                f"covers every store on the list."
+                f"covers every store on the list. "
+                f"{calculations.SEEDED_CLUSTER_NOTE}"
             ),
         ],
         className="cluster-callout",

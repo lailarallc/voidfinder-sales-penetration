@@ -71,7 +71,7 @@ def _resolve_inputs(config, args) -> dict[str, str | None]:
 
 
 def _fmt_dollars(v) -> str:
-    return "—" if v is None else f"${v:,.0f}"
+    return "n/a" if v is None else f"${v:,.0f}"
 
 
 def _window_label(scans: pd.DataFrame, as_of: pd.Timestamp) -> str:
@@ -147,7 +147,7 @@ def _deliverable_html(config, voids, rollups, run_rate, window_label,
 {retailer_tbl}
 {region_tbl}
 <section class=ll-section>
-  <h2 class=ll-h2>Top exceptions (ranked by priority = void $ × fixability)</h2>
+  <h2 class=ll-h2>Top exceptions, ranked by priority (void $ × fixability, a judgment weight)</h2>
   <table class=ll-table><thead><tr><th>Store</th><th>Banner</th><th>Item</th>
   <th>Type</th><th>Weeks</th><th>Void $</th><th>Priority</th></tr></thead>
   <tbody>{ex_rows}</tbody></table>

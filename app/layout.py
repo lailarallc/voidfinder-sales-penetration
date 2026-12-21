@@ -74,11 +74,9 @@ RETAIL_BASIS_NOTE = (
     "the register. The brand's own revenue on those units is the smaller "
     "wholesale amount."
 )
-SEEDED_CLUSTER_NOTE = (
-    "The voids in this dataset were planted on purpose, the Southeast cluster "
-    "included, so the scan recovering them shows the method works on a known "
-    "answer, and does not show how common voids or clusters are."
-)
+# Shown beside the hero cluster, the Cluster detected callout and the
+# Excel cluster hint; defined with the cluster constants in calculations.
+SEEDED_CLUSTER_NOTE = calculations.SEEDED_CLUSTER_NOTE
 
 
 def _build_disclosure_eyebrow():
