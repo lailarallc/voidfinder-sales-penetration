@@ -526,3 +526,15 @@ publish still awaiting Shawn's OK.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-20 19:22
+
+**What changed:** Owner wording batch 2026-12-20 (OPEN-ITEMS 13), #11 232becc: client_mode heading "Top exceptions, ranked by priority (void $ × fixability, a judgment weight)", empty cells print n/a; SEEDED_CLUSTER_NOTE on the Cluster detected callout and the Excel cluster hint (moved to calculations.py to avoid an import cycle, text unchanged).
+
+**Why:** Owner-approved copy; closes the four Dec 2 siblings.
+
+**State:** Live on Fly; callout checked in a browser. describes re-run by hand (ui-review's Playwright build is not installed): blog quotes the live $305,294, $731,202/yr, 145; no forbidden pattern on the blog or /work. Row-by-row: all 49 never-scanned fit the July seed (07e5a21) rules: 37 cluster = CHP-AS-001/002/006 at the Kroger Southeast stores, authorized 2025-06-30; 12 scatter = each banner's assigned SKU and date, 2 or 3 stores each. The seed stored no list, so exact store picks and the 96 went-dark are not matched: that needs a production DB query. Not changed: client_mode.py still has em/en dashes as punctuation (title, window label, limitation lines). 168 tests pass. No data changed.
+
+**Next:** Owner: allow a read-only production query to match the 96 went-dark voids, or close the check at the rule match.
+
+---
