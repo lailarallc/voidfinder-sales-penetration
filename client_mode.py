@@ -77,7 +77,7 @@ def _fmt_dollars(v) -> str:
 def _window_label(scans: pd.DataFrame, as_of: pd.Timestamp) -> str:
     first = scans["week_ending"].min()
     last = scans["week_ending"].max()
-    return (f"scan weeks {first.strftime('%b %d, %Y')} – {last.strftime('%b %d, %Y')} "
+    return (f"scan weeks {first.strftime('%b %d, %Y')} to {last.strftime('%b %d, %Y')} "
             f"· as of {as_of.strftime('%b %d, %Y')}")
 
 
@@ -124,7 +124,7 @@ def _deliverable_html(config, voids, rollups, run_rate, window_label,
 
     return f"""<!doctype html><html lang=en><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">
-<title>Void Exception Work List — {esc(config.client_name)}</title>
+<title>Void Exception Work List: {esc(config.client_name)}</title>
 <style>{_css(draft)}</style></head>
 <body class="{draft_class.strip()}"><main class=ll-page>
 <header class=ll-header>
@@ -277,7 +277,7 @@ def run(config_path: str, out_dir: str, args, *, final: bool = False) -> dict:
             paths = write_report(
                 report, config, str(out), provenance=provenance, draft=not final,
                 basename=f"data-readiness-{key}",
-                title=f"Void Finder Data Readiness Report — {key}",
+                title=f"Void Finder Data Readiness Report: {key}",
             )
             written[key] = paths["html"]
         return {"status": "blocked", "blocked_files": list(blocked),
@@ -296,7 +296,7 @@ def run(config_path: str, out_dir: str, args, *, final: bool = False) -> dict:
     if weeks_at_or_before == 0:
         raise SystemExit(
             f"as_of_date {config.as_of_date} precedes every scan week "
-            f"({scans['week_ending'].min().date()} – {scans['week_ending'].max().date()}); "
+            f"({scans['week_ending'].min().date()} to {scans['week_ending'].max().date()}); "
             "set an as_of_date within the scan window."
         )
 
@@ -319,9 +319,9 @@ def run(config_path: str, out_dir: str, args, *, final: bool = False) -> dict:
             if not voids.empty and "product_name" in pframe.columns:
                 voids = voids.merge(pframe[["sku", "product_name"]], on="sku", how="left")
         else:
-            limitations.append("Products file failed preflight — items labeled by SKU code.")
+            limitations.append("Products file failed preflight, so items are labeled by SKU code.")
     else:
-        limitations.append("No products file — items labeled by SKU code.")
+        limitations.append("No products file, so items are labeled by SKU code.")
 
     run_rate = calculations.annualized_run_rate(voids)
     window_label = _window_label(scans, as_of)
