@@ -160,7 +160,8 @@ def _action_for(row) -> str:
         if pd.notna(row.get("cluster_id")):
             return (
                 "Part of a cluster in one retailer and region: confirm the "
-                "item was set to planogram; one call can check the whole cluster."
+                "item was set to planogram; one call can check the whole cluster. "
+                + calculations.SEEDED_CLUSTER_NOTE
             )
         return "Authorized, never scanned: confirm shelf placement and tag."
     if row["void_weeks"] > 12:
