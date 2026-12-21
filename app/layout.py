@@ -51,9 +51,10 @@ def _build_content_area(latest_week=None):
     )
 
 
-# Trailing-52-week scan revenue (CINDERHAVEN_CANONICAL.md, re-rate 2026-07-30:
-# revenue.retail_scan.trailing_12m = 32,323,139.62) — used for the run-rate
-# share in the why-this-makes-money panel.
+# Calendar-year 2025 retail scan revenue (canon revenue.retail_scan.cy2025 =
+# 32,323,139.62; the canon's trailing_12m is the same window). Not the 52-week
+# ttm_through_2025_12_27 ($33.2M). Used for the run-rate share in the
+# why-this-makes-money panel.
 ANNUAL_SALES_BASIS = 32_323_140
 
 # Rendered above the hero rather than passed to lailara_frame.wrap's
