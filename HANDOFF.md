@@ -550,3 +550,15 @@ publish still awaiting Shawn's OK.
 **Next:** None for this item.
 
 ---
+
+## 2026-12-20 20:13
+
+**What changed:** Went-dark voids matched to the seed (96/96, read-only production query); client_mode long dashes removed (#15, 056d49b).
+
+**Why:** Closes the last Dec 2 check (owner approved the query 2026-12-20) and the owner's long-dash rule for visitor-visible text.
+
+**State:** Query ran inside the Fly machine as voidfinder_reader in a read-only session; no secret printed, no data changed. Replaying the July seed's went-dark pick (07e5a21, seed 700, pool = pairs scanning in the last 4 weeks outside Kroger Southeast, non-curated, plus the 96) picks the same 96 pairs, and each last scan falls in the week of its replayed cutoff. The 176 other authorized pairs without a scan in the latest week are 1 to 5 weeks quiet, under the 6-week floor. With the 49 never-scanned (rule match, 2026-12-20 19:22), all 145 voids are accounted for. client_mode: title and readiness title use a colon, window and scan range use "to", limitation lines use a comma; new test asserts no long dashes in the rendered report; 168 tests pass. Docstrings, comments and the console BLOCKED line keep their dashes.
+
+**Next:** None for OPEN-ITEMS 13.
+
+---
