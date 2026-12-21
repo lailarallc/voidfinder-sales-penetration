@@ -538,3 +538,15 @@ publish still awaiting Shawn's OK.
 **Next:** Owner: allow a read-only production query to match the 96 went-dark voids, or close the check at the rule match.
 
 ---
+
+## 2026-12-20 19:31
+
+**What changed:** ANNUAL_SALES_BASIS comment names CY2025 (PR #13, cfbe1f2)
+
+**Why:** OPEN-ITEMS #51: the comment said trailing 52 weeks; the value is canon cy2025 (the 52-week key is $33.2M).
+
+**State:** Comment only; value and page unchanged. Deploy green; voidfinder.lailarallc.com 200.
+
+**Next:** None for this item.
+
+---
