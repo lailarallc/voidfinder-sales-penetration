@@ -7,6 +7,7 @@ generated on the fly — no client identifiers, no committed data.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -88,6 +89,11 @@ def test_deliverable_prints_basis_window_and_draft(tmp_path):
     assert "DRAFT" in html                      # draft watermark until --final
     assert "Cinderhaven Provisions (demo)" in html
     assert "Config hash:" in html               # provenance footer
+    # House rule: no em or en dashes in what the reader sees (title,
+    # window label, limitation lines).
+    visible = re.sub(r"<style>.*?</style>|<[^>]+>", " ", html, flags=re.S)
+    assert "\u2014" not in visible and "\u2013" not in visible
+    assert "No products file, so items are labeled by SKU code." in visible
 
 
 def test_window_label_tracks_scan_span_not_a_hardcode(tmp_path):
@@ -107,7 +113,7 @@ def test_window_label_tracks_scan_span_not_a_hardcode(tmp_path):
     early_b = first_a - pd.Timedelta(weeks=20)       # still a Saturday, on-grid
 
     def win(first):
-        return (f"scan weeks {first.strftime('%b %d, %Y')} – {last.strftime('%b %d, %Y')} "
+        return (f"scan weeks {first.strftime('%b %d, %Y')} to {last.strftime('%b %d, %Y')} "
                 f"· as of {as_of.strftime('%b %d, %Y')}")
 
     res_a = client_mode.run(str(cfg), str(tmp_path / "out_a"), _args(str(sp), str(ap), str(stp)))
