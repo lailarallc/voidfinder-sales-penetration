@@ -7,7 +7,7 @@ Void Finder's own.
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.worksheet.table import TableStyleInfo
 
-SERIF = "Playfair Display"
+SERIF = "Source Serif 4"
 SANS = "Source Sans 3"
 
 # --- Lailara palette ---
