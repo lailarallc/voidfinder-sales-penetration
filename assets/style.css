@@ -718,7 +718,7 @@
 }
 
 .hero-eyebrow-flag {
-  color: var(--ll-hk-25, #0e6e5a);
+  color: var(--ll-hk-25, #1f6b57);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -733,7 +733,7 @@
 }
 
 .hero-headline {
-  font-family: var(--ll-serif, 'Playfair Display', Georgia, serif);
+  font-family: var(--ll-serif, 'Source Serif 4', Georgia, serif);
   font-size: 44px;
   font-weight: 700;
   color: var(--ll-london-5, #0d0d0d);
