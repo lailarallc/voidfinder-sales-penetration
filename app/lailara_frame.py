@@ -20,7 +20,21 @@ def wrap(
                     target="_blank",
                     rel="noopener",
                 ),
-                ": data hygiene and process hygiene.",
+                ": data operations, data and process hygiene, and business intelligence. ",
+                html.A(
+                    "Write to me",
+                    href="https://lailarallc.com/contact",
+                    target="_blank",
+                    rel="noopener",
+                ),
+                ". ",
+                html.A(
+                    "See more examples",
+                    href="https://lailarallc.com/work",
+                    target="_blank",
+                    rel="noopener",
+                ),
+                ".",
             ]
         ),
     ]
